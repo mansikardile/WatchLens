@@ -1,0 +1,353 @@
+Here's a quick rundown of all 8 features:
+1. Smart Watch Search — Type a brand or watch name and results appear instantly. Powered by a B+ Tree, so even partial searches like "Sub" find "Submariner" in under 2ms across all 500 watches.
+2. Price Range Analysis — Drag a date slider on any watch's page to select a time window (e.g. last 6 months). The Segment Tree instantly returns the min price, max price, average, and volatility for that exact range — no scanning needed.
+3. Price Trend Chart — A 36-month interactive line chart for every watch. Toggle between raw price, % change vs retail, or a smoothed moving average. Built with Recharts on a dark luxury theme.
+4. Trending Watches — A ranked list of the top 20 fastest-growing watches right now. Switch between 1M / 3M / 6M / 1Y / 3Y windows. The Max-Heap ranks all 500 watches by a growth score formula without sorting the entire list.
+5. Recently Viewed Cache — A sidebar that shows the last 10 watches you visited. Uses a Splay Tree so watches you keep revisiting move to the top automatically and reopen faster each time.
+6. Watch Comparison — Add up to 3 watches from anywhere in the app and compare them side-by-side. Shows an overlaid price chart and a table comparing retail, current price, premium %, 1Y and 3Y growth, and volatility.
+7. Analytics Dashboard — Market-level insights across all 500 watches: which brand grew the most, which category is most volatile, price distribution histogram, and a "Hidden Gems" panel for underpriced watches with rising momentum.
+8. Price Alerts — Set a buy alert ("notify if price drops below $X") or sell alert ("notify if price rises above $Y") on any watch. Triggered alerts appear as banners on the dashboard when the app loads.
+
+
+◈
+Academic Project — Data Structures & Algorithms
+WatchLens
+Watch Price Trend & Analysis System
+A full-stack web application that uses advanced data structures — B+ Tree, Segment Tree, Max-Heap, and Splay Tree — to store, query, and visualize 36 months of price history across 500 luxury watches. Built with Python (FastAPI) and React (TypeScript).
+
+Python + FastAPI
+React + TypeScript
+500 Watches
+36-Month History
+4 Data Structures
+Synthetic Dataset
+Overview
+Problem
+Solution
+Features
+Data Structures
+User Flow
+Tech Stack
+Overview
+What is WatchLens?
+WatchLens is a data-structures-driven web application for analyzing the luxury watch market. It demonstrates four fundamental data structures — each chosen deliberately for its performance characteristics — applied to a real-world problem: making sense of price fluctuations in a $75 billion secondary watch market.
+
+500
+Luxury Watches
+Across 15 premium brands
+36
+Months of History
+Jan 2022 – Dec 2024
+18,000+
+Price Data Points
+Synthetically generated
+4
+Data Structures
+B+Tree · SegTree · Heap · Splay
+8
+Application Features
+Search to analytics
+< 2ms
+Query Response
+For search & range queries
+Problem Statement
+What Problem Does
+WatchLens Solve?
+The luxury watch secondary market is one of the most complex and opaque alternative asset classes. Watches like the Rolex Daytona and Patek Philippe Nautilus have seen price swings of 40–200% within a single year. Yet collectors and resellers have almost no accessible analytical tools.
+
+✕ Problems in the Market Today
+No Historical Tracking
+There is no offline tool for collectors to view 3 years of price history for a specific reference. Prices are scattered across forums, auction results, and dealer listings.
+Manual Analysis is Slow
+Tracking 500 watches × 36 months = 18,000 data points by hand in spreadsheets is error-prone and takes hours. There is no way to instantly answer 'when was the cheapest month to buy this watch?'
+No Trend Identification
+Spotting which watches are rising in value right now requires comparing current prices to historical prices across the entire catalogue — impossible without a proper data structure.
+No Comparison Tool
+Buyers comparing two or three watches as investment candidates have no side-by-side analytical view. They resort to opening multiple browser tabs.
+Slow Access Patterns
+When researching a purchase, a collector will revisit the same 5–6 watches repeatedly. Without a cache, every revisit is as slow as the first.
+No Aggregate Insights
+Questions like 'which brand has grown the most in the last 6 months?' or 'which category is most volatile?' cannot be answered without processing the entire dataset.
+✓ What WatchLens Provides
+36-Month Price Archive
+A synthetically generated dataset of 500 watches with realistic price histories spanning 3 years, loaded into memory at startup for instant access.
+Sub-2ms Range Queries
+The Segment Tree pre-computes range statistics at startup. Any min/max/avg query over any date range for any watch returns in under 2 milliseconds.
+Real-Time Growth Ranking
+The Max-Heap continuously ranks all 500 watches by a weighted growth score. The top-20 trending watches are surfaced in O(k log n) time.
+Side-by-Side Comparison
+Select up to 3 watches from anywhere in the app. The Compare page renders them with an overlay chart and a metric-by-metric comparison table.
+Self-Adjusting Cache
+The Splay Tree automatically moves frequently accessed watches to the root. Power users who revisit the same watches enjoy near-instant re-access.
+Brand & Category Analytics
+Aggregated analytics across all Segment Trees answer market-level questions: brand performance, category trends, price distribution, and hidden gems.
+Solution Architecture
+How WatchLens Works
+WatchLens is a full-stack web app split into two processes: a Python FastAPI backend that owns all data structure logic, and a React TypeScript frontend that owns the UI. They communicate over HTTP REST APIs.
+
+Step 1
+Dataset Generation
+A Python script generates 500 watches × 36 months of price history (18,000+ records) with realistic market behavior: brand-specific trends, volatility, seasonal spikes, and shock events. Saved as watches.json.
+Step 2
+Backend Startup
+FastAPI loads watches.json on startup. In a single pass it builds: one B+ Tree (all 500 watches), 500 Segment Trees (one per watch), one Max-Heap (growth scores), and an empty Splay Tree cache.
+Step 3
+REST API Layer
+8 endpoint groups expose the data structure operations as clean HTTP APIs: /search, /watch/:id, /watch/:id/stats, /trending, /compare, /analytics, /recent. All return typed JSON.
+Step 4
+React Frontend
+The React app calls these APIs via Axios. Recharts renders the price charts. Framer Motion handles page transitions. Zustand manages the compare list and search state across pages.
+Step 5
+User Interaction
+User actions like searching, dragging the date slider, or changing the trending time window each trigger a specific API call that runs a data structure operation and returns fresh results.
+Step 6
+Splay Tree Updates
+Every watch page view triggers a POST /recent/view that splays the watch to the root of the cache tree. The sidebar always reflects the most recently and frequently viewed watches.
+System Architecture
+Frontend
+Dashboard
+Search
+Watch Detail
+Trending
+Compare
+Analytics
+React + TypeScript + Recharts
+⇄
+Backend
+/api/search
+/api/watch/:id
+/api/watch/:id/stats
+/api/trending
+/api/compare
+/api/analytics
+/api/recent
+FastAPI + Python 3.11
+⇄
+Data Layer
+B+ Tree
+500× Segment Tree
+Max-Heap
+Splay Tree
+watches.json
+All in-memory (Python)
+Features
+All Features in Detail
+Eight features, each mapped to a specific data structure and algorithm. Click any feature to expand the full breakdown.
+
+01
+Smart Watch Search
+B+ Tree
+O(log n)
+▾
+02
+Price Range Analysis
+Segment Tree
+O(log n)
+▾
+03
+Price Trend Visualization
+Price History Array
+O(n) render
+▾
+04
+Trending Watches
+Max-Heap (Priority Queue)
+O(k log n)
+▾
+05
+Recently Viewed Cache
+Splay Tree
+O(log n) amortized
+▾
+06
+Watch Comparison
+B+ Tree + Segment Tree
+O(log n) per watch
+▾
+07
+Analytics Dashboard
+Aggregated Segment Trees
+O(n log n) on load
+▾
+08
+Price Alerts
+In-Memory Alert List
+O(n) scan on load
+▾
+Data Structures
+The Four Core
+Data Structures
+Each data structure was chosen deliberately based on the operations it needs to support. Here is a full breakdown of each structure, its implementation, and where it's used in the app.
+
+B+ Tree
+Search Engine
+t = 4
+The B+ Tree stores all 500 watches sorted by a composite key (brand::name, lowercased). Internal nodes act as a sorted index; leaf nodes hold the actual Watch objects and are connected via a linked list for efficient range scans. Degree t=4 means each node holds 3–7 keys.
+Operations
+Insert
+O(log n)
+Search
+O(log n)
+Prefix Search
+O(log n + k)
+Range Search
+O(log n + k)
+Used In
+Search Page
+Compare Page
+Segment Tree
+Price Range Analytics
+One tree per watch
+500 Segment Trees are built at startup — one for each watch's 36-month price history. Each internal node stores {min, max, sum, count} for its range. A range query for any [start, end] month combination traverses at most O(log 36) = ~5 nodes.
+Operations
+Build
+O(n)
+Range Query
+O(log n)
+Point Update
+O(log n)
+Used In
+Watch Detail
+Compare Page
+Analytics
+Max-Heap
+Trending Engine
+Single heap, 500 items
+One Max-Heap holds WatchScore objects for all 500 watches. The growth score formula weights recent 6-month momentum (70%) and long-term 36-month growth (30%). When the user changes the time window, scores are recomputed and the heap is rebuilt in O(n).
+Operations
+Build
+O(n)
+Extract Max
+O(log n)
+Peek Top-K
+O(k log n)
+Used In
+Dashboard
+Trending Page
+Splay Tree
+Recency Cache
+Max 20 nodes
+The Splay Tree acts as a self-adjusting LRU cache. On every watch access, the corresponding node is splayed to the root via rotations. Frequent revisits cost near O(1). Capacity is capped at 20; the deepest right-spine node (least recently used) is evicted when the 21st watch is accessed.
+Operations
+Access (splay)
+O(log n) amortized
+Insert
+O(log n)
+LRU Eviction
+O(1)
+Used In
+Dashboard sidebar
+All pages (sidebar)
+User Flow
+How a User Navigates WatchLens
+Three primary user journeys cover 90% of use cases. Every interaction maps directly to a data structure operation in the backend.
+
+Journey 1 — The Researcher
+User wants to know if now is a good time to buy a Rolex Submariner
+1
+Opens Dashboard
+2
+Types 'Submariner' in search
+→ B+ Tree prefix search
+3
+Clicks on Submariner Date
+→ Splay Tree: record view
+4
+Views 36-month chart
+→ Segment Tree: full range
+5
+Drags slider to last 6 months
+→ Segment Tree: range query
+6
+Sees 'Best buy: March 2023'
+→ Segment Tree: argmin
+Journey 2 — The Investor
+User wants to find the best-performing watches of the last year
+1
+Clicks Trending in sidebar
+2
+Selects '1Y' time window
+→ Max-Heap: rebuild scores
+3
+Reviews top 3 hero cards
+→ Max-Heap: peek top 3
+4
+Clicks Patek Nautilus
+→ Splay Tree: record view
+5
+Adds to compare
+→ Zustand store
+6
+Repeats for 2 more watches
+→ Same flow × 2
+7
+Opens Compare page
+→ B+ Tree + Seg Trees
+Journey 3 — The Analyst
+User wants to understand which brands are growing fastest
+1
+Clicks Analytics in sidebar
+2
+Views Brand Performance chart
+→ Aggregated Seg Trees
+3
+Spots Patek growing fastest
+→ Pre-computed on load
+4
+Checks Category Trends chart
+→ Aggregated Seg Trees
+5
+Views Hidden Gems panel
+→ Heap + Seg Trees
+6
+Clicks a hidden gem watch
+→ Splay Tree: record view
+Tech Stack
+Technologies Used
+Every technology choice was made to maximize developer experience, UI quality, and performance. Python handles the algorithmic heavy lifting; TypeScript + React delivers the polished interface.
+
+Backend Language
+Python 3.11+
+All data structure logic
+Backend Framework
+FastAPI
+REST API, auto docs at /docs
+Data Validation
+Pydantic v2
+Request/response schemas
+Frontend Language
+TypeScript
+Type-safe UI code
+Frontend Framework
+React 18
+Component-based UI
+Routing
+React Router v6
+Client-side navigation
+Charts
+Recharts
+Line, bar, area, histogram
+Styling
+Tailwind CSS
+Utility-first CSS
+Animations
+Framer Motion
+Page transitions, hovers
+State
+Zustand
+Compare list, search state
+HTTP Client
+Axios
+API calls from frontend
+Dev Server
+Uvicorn + Vite
+Backend + frontend HMR
+Why This Stack?
+Python for Data Structures
+Python's clean syntax makes implementing and reading complex data structures like B+ Trees and Splay Trees far easier than C++. For an academic project, readability and correctness matter more than raw speed. FastAPI adds near-zero overhead to expose them as APIs.
+React + TypeScript for UI
+TypeScript gives compile-time safety for the API response shapes. React's component model maps naturally to watch cards, charts, and pages. The combination makes it easy to build a polished, interactive UI that would be extremely difficult with a desktop GUI framework like Qt.
+Recharts for Visualization
+Recharts is a React-native charting library built on D3. It supports the exact charts needed — line charts with gradients, bar charts, area charts, and sparklines — with a clean declarative API and smooth animations out of the box.
+Zustand for State
+The compare list needs to persist as users navigate between Search, Detail, and Trending pages. Zustand provides a lightweight global store without the boilerplate of Redux. The entire store is 30 lines of code.

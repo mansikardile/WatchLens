@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+build/
+dist/
+
+# Node
+node_modules/
+.npm
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+backend/ml/artifacts/model.pkl
+backend/ml/artifacts/metrics.json
+backend/ml/artifacts/feature_info.json
